@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Founders WhatsApp bot demo</title>
+<meta name="claude:search" content="An interactive demo of a WhatsApp community bot for The Founders, a Pune startup pitch community. Visitors tap quick replies on a realistic phone to register for pitch night, apply to pitch, book a podcast recording, get investor updates and reach the team. WhatsApp-green chat simulator with a short explainer beside the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b3d36,#06201c);--ink:#f1fbf8;--mute:#a9d3c9;--wa:#25d366;--head:#075e54;--wall:light-dark(#efe7dc,#0e1a17);--in:light-dark(#ffffff,#1f2c29);--out:light-dark(#d9fdd3,#005c4b);--txt:light-dark(#111b21,#e9edef);--sub:light-dark(#667781,#8696a0);--bar:light-dark(#f0f2f5,#1a2421)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,6vw,88px);align-items:center;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#25d36626;color:#7ff0ae;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--wa);font-style:normal;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(36px,5vw,56px);margin:20px 0 16px;max-width:13ch}
+.intro{color:var(--mute);font-size:17px;max-width:52ch}
+.flows{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flows button{width:100%;text-align:left;background:#ffffff12;border:1px solid #ffffff1f;color:var(--ink);border-radius:14px;padding:14px 16px;min-height:44px}
+.flows button:hover{background:#ffffff1f}
+.flows b{display:block;font-weight:600}
+.flows span{color:var(--mute);font-size:14px}
+.by{margin-top:28px;color:var(--mute);font-size:14px}
+.by b{color:var(--ink)}
+.back{color:#7ff0ae;font-weight:600}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:460px){.flows{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="side">
+<span class="badge"><i></i>Live demo · Meta Tech Provider</span>
+<h1>The Founders, on WhatsApp</h1>
+<p class="intro">This is how The Founders' own community bot would work: registrations, pitch applications, podcast bookings and investor updates handled automatically on official WhatsApp. Tap the replies on the phone, or jump to a flow below.</p>
+<ul class="flows" id="flows"></ul>
+<p class="by">Proposed by <b>Bhavesh Shahani</b> · <a class="back" href="./">See the full proposal →</a></p>
+</section>
+
+<style>
+.phone{background:#0a0f0e;border-radius:44px;padding:12px;box-shadow:0 40px 80px #0008,inset 0 0 0 2px #2a3330;width:100%;max-width:400px;margin:0 auto}
+.scrn{border-radius:34px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,82vh);min-height:520px;background:var(--wall);position:relative}
+.stat{background:var(--head);color:#fff;font-size:12px;font-weight:600;display:flex;justify-content:space-between;padding:10px 24px 2px}
+.top{background:var(--head);color:#fff;padding:8px 12px 10px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--head);font:700 15px Outfit,sans-serif;flex:none}
+.top b{display:block;font-size:16px;line-height:1.2}
+.top small{opacity:.85;font-size:12.5px}
+.tick{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--wa);color:#075e54;font-size:9px;margin-left:4px;vertical-align:1px}
+.restart{margin-left:auto;background:#ffffff26;border:0;color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;min-height:36px}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(#0000000d 1px,transparent 1px);background-size:18px 18px}
+.day{align-self:center;background:var(--in);color:var(--sub);font-size:12px;border-radius:8px;padding:4px 10px;margin:4px 0 6px}
+.m{max-width:84%;padding:7px 10px 6px;border-radius:10px;font-size:14.5px;line-height:1.4;color:var(--txt);background:var(--in);align-self:flex-start;box-shadow:0 1px 1px #0000001a;animation:in .22s ease-out;white-space:pre-line}
+.m.me{background:var(--out);align-self:flex-end}
+.m time{display:block;text-align:right;font-size:11px;color:var(--sub);margin-top:2px}
+.m.me time::after{content:" ✓✓";color:#53bdeb}
+.m .card{display:block;margin:-3px -6px 6px;border-radius:8px;padding:12px;background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;font:600 15px/1.3 Outfit,sans-serif}
+.m .card small{display:block;font:500 12px Inter,sans-serif;opacity:.85;margin-top:4px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.typing{align-self:flex-start;background:var(--in);border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--sub);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 6px;background:var(--wall)}
+.qr button{flex:1 1 auto;border:0;background:var(--in);color:#008069;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;min-height:44px;box-shadow:0 1px 1px #0000001a}
+:root[data-theme=dark] .qr button{color:#00a884}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qr button{color:#00a884}}
+.qr button:disabled{opacity:.45}
+.bar{background:var(--bar);padding:8px 10px 12px;display:flex;gap:8px;align-items:center}
+.bar div{flex:1;background:var(--in);color:var(--sub);border-radius:999px;padding:10px 14px;font-size:14px}
+.bar span{width:40px;height:40px;border-radius:50%;background:#00a884;display:grid;place-items:center;color:#fff;flex:none}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:12px}
+</style>
+<section aria-label="WhatsApp bot demo">
+<div class="phone"><div class="scrn">
+<div class="stat"><span id="clock">9:41</span><span>5G ▮▮▮</span></div>
+<div class="top"><div class="av">TF</div><div><b>The Founders<span class="tick" aria-label="verified">✓</span></b><small>Official business account</small></div><button class="restart" id="restart">Restart</button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="qr" id="qr"></div>
+<div class="bar" aria-hidden="true"><div>Message</div><span>➤</span></div>
+</div></div>
+<p class="note">Demo conversation with sample dates and venues</p>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const msgs=$('msgs'),qr=$('qr');
+const now=()=>{const d=new Date();return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+$('clock').textContent=now();
+const MENU=[['📅 Register for pitch night','reg'],['🚀 Apply to pitch','apply'],['🎙️ Book a podcast','pod'],['💼 I\'m an investor','inv'],['🔔 Event updates','upd'],['💬 Talk to the team','team']];
+const T={
+start:{b:['Hi! 👋 Welcome to The Founders, Pune.','I can help you with events, pitching, podcasts and more. What would you like to do?'],o:MENU},
+menu:{b:['Sure, what else can I help with?'],o:MENU},
+reg:{b:[{card:'Pitch Night · Pune',sub:'Saturday · 6:30 PM · Baner (sample)'},'10 startups pitch to Pune angels and VCs, followed by networking.','How many seats should I book?'],o:[['Just me','reg2'],['Me + 1','reg2'],['Back','menu']]},
+reg2:{b:['Done ✅ Your seat is confirmed.','You\'ll get a reminder the day before and a QR code here for quick check-in.'],o:[['Add another seat','reg'],['Main menu','menu']]},
+apply:{b:['Great, let\'s get your startup on stage 🚀','Which stage is your startup at?'],o:[['Idea / MVP','apply2'],['Early revenue','apply2'],['Scaling','apply2']]},
+apply2:{b:['And which sector?'],o:[['SaaS / Tech','apply3'],['D2C / Consumer','apply3'],['EV / Manufacturing','apply3'],['Other','apply3']]},
+apply3:{b:['Thanks! Please share your pitch deck as a PDF in this chat.','📄 Deck received (sample)','Our team reviews applications within 3 days. You\'ll get your result and pitch slot right here.'],o:[['Check status','status'],['Main menu','menu']]},
+status:{b:['Application status: 🟡 Under review','Expected decision: within 3 days. We\'ll message you as soon as it\'s ready.'],o:[['Main menu','menu']]},
+pod:{b:['Startups joining The Founders can get their own podcast 🎙️','Scripting, recording, editing and YouTube upload are handled for you. Pick a slot for a 15-minute pre-interview:'],o:[['Mon 11 AM','pod2'],['Wed 4 PM','pod2'],['Fri 6 PM','pod2']]},
+pod2:{b:['Booked ✅','Your producer will send a short questionnaire here before the call. Your episode, clips and share kit follow after recording.'],o:[['Main menu','menu']]},
+inv:{b:['Welcome! 💼 We share startup line-ups and decks with investors before each pitch night.','Which sectors interest you?'],o:[['All sectors','inv2'],['SaaS / Tech','inv2'],['Consumer','inv2'],['Deep tech','inv2']]},
+inv2:{b:['Noted ✅ You\'ll receive the line-up 3 days before each event, plus decks of startups you shortlist.','Would you like a seat on the jury panel?'],o:[['Yes, interested','inv3'],['Not now','menu']]},
+inv3:{b:['Wonderful. Our team will reach out to confirm your jury slot for the next pitch night. 🙌'],o:[['Main menu','menu']]},
+upd:{b:['You\'re subscribed to updates 🔔 Here\'s what that looks like:',{card:'New episode is live 🎧',sub:'Founder story: building a D2C brand in Pune (sample)'},{card:'Pitch Night line-up is out',sub:'10 startups · Saturday · 6:30 PM (sample)'}],o:[['Unsubscribe','unsub'],['Main menu','menu']]},
+unsub:{b:['You\'ve been unsubscribed. Reply anytime to join again.'],o:[['Main menu','menu']]},
+team:{b:['Connecting you with The Founders team…','A team member will reply here during working hours (10 AM to 7 PM). Meanwhile, feel free to type your question.'],o:[['Main menu','menu']]}};
+const typing=()=>{const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';return t};
+const add=(x,me)=>{const d=document.createElement('div');d.className='m'+(me?' me':'');
+if(typeof x==='object'){const c=document.createElement('span');c.className='card';c.textContent=x.card;const s=document.createElement('small');s.textContent=x.sub;c.appendChild(s);d.appendChild(c)}else d.appendChild(document.createTextNode(x));
+const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+let busy=0,tok=0;
+const run=(k,label)=>{const my=++tok;busy=1;qr.innerHTML='';if(label)add(label,true);
+const s=T[k];let i=0;
+const step=()=>{if(my!==tok)return;if(i<s.b.length){const t=typing();msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;setTimeout(()=>{t.remove();if(my!==tok)return;add(s.b[i++]);step()},700)}else{busy=0;qr.innerHTML=s.o.map(([l,n])=>`<button data-n="${n}">${l}</button>`).join('');qr.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.n,b.textContent))}};
+setTimeout(step,label?350:0)};
+const reset=k=>{tok++;msgs.innerHTML='<div class="day">Today</div>';run(k||'start')};
+$('restart').onclick=()=>reset();
+const F=[['Register for pitch night','Seat booking with reminders','reg'],['Apply to pitch','Stage, sector and deck intake','apply'],['Book a podcast','Pick a pre-interview slot','pod'],['Investor updates','Line-ups and jury invites','inv'],['Event broadcasts','New episodes and line-ups','upd'],['Talk to the team','Hand-off to a person','team']];
+$('flows').innerHTML=F.map(([a,b,k])=>`<li><button data-k="${k}"><b>${a}</b><span>${b}</span></button></li>`).join('');
+$('flows').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,lab=MENU.find(m=>m[1]===k);tok++;msgs.innerHTML='<div class="day">Today</div>';run(k,lab?lab[0]:'');document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})});
+reset();
+}
+</script>
+</body>
+</html>
