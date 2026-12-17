@@ -35,6 +35,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
 nav .scroll{display:flex;gap:4px;margin-left:auto}
 nav .scroll a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav .scroll a:hover{background:var(--soft);color:var(--ink)}
+.scroll a{flex:none}
+@media(max-width:640px){nav .scroll{display:none}}
 </style>
 <nav><div class="wrap"><div class="brand"><i>P</i>Pune partnership</div>
 <div class="scroll"><a href="#pillars">Pillars</a><a href="#flywheel">Flywheel</a><a href="#demo">Bot demo</a><a href="#targets">Targets</a><a href="#next">Next steps</a></div></div></nav>
